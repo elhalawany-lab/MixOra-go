@@ -1,4 +1,4 @@
-const CACHE = 'mixora-old-v1';
+const CACHE = 'mixora-old-v2';
 const PREFIX = 'mixora-old-'; // كل كاشات التطبيق ده بادئتها كده — بيمسحها هي بس، ومش بيلمس كاش أي تطبيق تاني على نفس الدومين
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
@@ -6,7 +6,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return (k.indexOf(PREFIX) === 0 && k !== CACHE) || k === 'mixora-go-v1'; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return (k.indexOf(PREFIX) === 0 && k !== CACHE) || k === 'mixora-go-v1' || k === 'mixora-old-v1'; }).map(function (k) { return caches.delete(k); }));
   }).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
