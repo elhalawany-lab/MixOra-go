@@ -3,34 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MixOra Go</title>
-<link rel="stylesheet" href="styles.css">
+<title>MixOra — النسخة الجديدة</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4f46e5">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0B1F33">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#17181a; color:#eef1f4; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+         padding:24px; box-sizing:border-box; line-height:1.8; }
+  .card { max-width:520px; width:100%; background:#0B1F33; border-radius:18px; padding:26px 22px;
+          box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size:20px; margin:0 0 10px; }
+  p { margin:0 0 14px; font-size:15px; color:#cfd8e3; }
+  a.go { display:block; text-align:center; text-decoration:none; background:#f0a12a; color:#17181a;
+         font-weight:700; padding:14px; border-radius:12px; margin:16px 0 10px; }
+  .note { font-size:13px; color:#9fb0c2; }
+  .en { font-size:13px; color:#8fa2b5; direction:ltr; text-align:left; margin-top:14px; }
+</style>
 </head>
 <body>
-<header id="topbar">
-  <div class="brand">
-    <img src="icon-192.png" alt="" class="brand-icon">
-    <div>
-      <div class="brand-name" id="brandName">MixOra Go</div>
-      <div class="brand-sub" id="brandSub">QC</div>
-    </div>
+  <div class="card">
+    <h1>ميكسورا — اللينك ده قديم</h1>
+    <p>التطبيق بقى على لينك جديد، وهو اللي بياخد التحديثات. اللينك القديم ده مش بيتحدّث خلاص.</p>
+    <a class="go" href="https://elhalawany-lab.github.io/MixOra-go-V1.1/">افتح النسخة الجديدة</a>
+    <p class="note">بياناتك القديمة محفوظة على المتصفح زي ما هي — الصفحة دي مش بتمسح أي حاجة. لو عندك بيانات على اللينك القديم، افتح النسخة القديمة من المتصفح وصدّرها الأول، وبعدين استوردها في النسخة الجديدة من «المزيد».</p>
+    <p class="en">This link is retired. Use https://elhalawany-lab.github.io/MixOra-go-V1.1/ — nothing stored on this page is deleted.</p>
   </div>
-  <div class="top-actions">
-    <button id="themeBtn" class="icon-btn" type="button" aria-label="theme">◐</button>
-    <button id="langBtn" class="icon-btn" type="button">EN</button>
-  </div>
-</header>
-<main id="main"></main>
-<nav id="bottomnav"></nav>
-<div id="modalRoot"></div>
-<div id="toastRoot"></div>
-<script src="app.js"></script>
+  <script>
+    /* نسجّل الـservice worker المحدود بالكاش بتاعه بس، عشان أي جهاز لسه عليه نسخة قديمة ياخد النسخة الآمنة */
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  </script>
 </body>
 </html>
